@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Hanifah Nurjanah</title>
+    <style>
+        /* Reset CSS & Font Settings */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: #fdf2f8;
+            color: #333;
+        }
+
+        /* 1. Header & Navigation Bar */
+        header {
+            background-color: #db2777;
+            color: #ffffff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        header .logo {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #fbcfe8;
+        }
+
+        header nav a {
+            color: #fce7f3;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+
+        header nav a:hover {
+            color: #fbcfe8;
+        }
+
+        /* 2. Container Layout */
+        .container {
+            display: flex;
+            flex: 1;
+        }
+
+        /* Sidebar Section */
+        aside.sidebar {
+            width: 250px;
+            background-color: #ffffff;
+            border-right: 1px solid #fbcfe8;
+            padding: 1.5rem 1rem;
+        }
+
+        aside.sidebar h3 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #be185d;
+            margin-bottom: 1rem;
+        }
+
+        aside.sidebar ul {
+            list-style: none;
+        }
+
+        aside.sidebar ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        aside.sidebar ul li a {
+            display: block;
+            padding: 0.6rem 0.8rem;
+            color: #831843;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            transition: background-color 0.2s;
+            cursor: pointer;
+        }
+
+        aside.sidebar ul li a:hover,
+        aside.sidebar ul li a.active {
+            background-color: #fce7f3;
+            color: #be185d;
+            font-weight: 600;
+        }
+
+        /* Main Content Section */
+        main.content {
+            flex: 1;
+            padding: 2rem;
+        }
+
+        .content-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .content-header h1 {
+            font-size: 1.8rem;
+            color: #831843;
+        }
+
+        .content-header p {
+            color: #9d174d;
+        }
+
+        /* Multi Section System */
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        .card {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid #fbcfe8;
+            box-shadow: 0 2px 4px rgba(219, 39, 119, 0.08);
+            max-width: 900px;
+        }
+
+        .card h2 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #be185d;
+            border-bottom: 2px solid #fce7f3;
+            padding-bottom: 0.5rem;
+        }
+
+        /* 🌸 HOME (TENTANG AKU) */
+        .about-wrapper {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .about-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 4px solid #f472b6;
+            object-fit: cover;
+            flex-shrink: 0;
+            box-shadow: 0 4px 8px rgba(219, 39, 119, 0.2);
+        }
+
+        /* 🌸 BIODATA */
+        .biodata-wrapper {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .biodata-img {
+            width: 200px;
+            height: 250px;
+            border-radius: 10px;
+            border: 3px solid #fbcfe8;
+            object-fit: cover;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+
+        .biodata-info ul {
+            list-style: none;
+        }
+
+        .biodata-info ul li {
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+            color: #4c0519;
+        }
+
+        /* 🌸 MAKANAN & MINUMAN FAVORIT */
+        .food-section-title {
+            margin: 1.2rem 0 0.8rem 0;
+            color: #9d174d;
+            font-size: 1.1rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .menu-card {
+            border: 1px solid #fbcfe8;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #fff0f5;
+            text-align: center;
+            padding-bottom: 0.8rem;
+            transition: transform 0.2s;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .menu-card img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+        }
+
+        .menu-card h4 {
+            color: #be185d;
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* 🌸 FOTO-FOTO KU (6 KOTAK) */
+        .photo-grid-6 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .photo-box {
+            width: 100%;
+            height: 200px;
+            border-radius: 10px;
+            border: 2px solid #fbcfe8;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .photo-box img:hover {
+            transform: scale(1.05);
+        }
+
+        /* 🌸 PLAYLIST */
+        .playlist-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .track-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background-color: #fff0f5;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            border: 1px solid #fbcfe8;
+        }
+
+        .track-cover {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .track-info {
+            flex: 1;
+        }
+
+        .track-info h4 {
+            color: #be185d;
+            font-size: 1rem;
+        }
+
+        .track-info p {
+            color: #9d174d;
+            font-size: 0.85rem;
+        }
+
+        /* 🌸 FITUR UNIK & ASIK (SISI LAIN NIPAH) */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .feature-box {
+            background-color: #fff0f5;
+            border: 1.5px dashed #f472b6;
+            padding: 1.2rem;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .feature-box:hover {
+            background-color: #fce7f3;
+            transform: translateY(-3px);
+        }
+
+        .feature-box h3 {
+            color: #be185d;
+            font-size: 1.05rem;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .feature-box p {
+            color: #831843;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Tombol Bunga Navigasi Kembali */
+        .action-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 2rem;
+        }
+
+        .btn-flower {
+            background-color: #f472b6;
+            color: #ffffff;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 3px 6px rgba(219, 39, 119, 0.2);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-flower:hover {
+            background-color: #db2777;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #831843;
+            color: #fbcfe8;
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.85rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            aside.sidebar {
+                width: 100%;
+            }
+
+            .about-wrapper, .biodata-wrapper {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .photo-grid-6 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="logo">Website Hanifah</div>
+        <nav>
+            <a onclick="showSection('home')">Beranda</a>
+            <a onclick="showSection('fitur')">Fitur</a>
+            <a href="https://www.instagram.com/nipahhn?igsh=MW91YnE5cnM3eG1qdQ==" target="_blank" title="Buka Instagram Nipah">Kontak (IG) ↗</a>
+        </nav>
+    </header>
+
+    <!-- Container Utama -->
+    <div class="container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <h3>Menu Navigasi</h3>
+            <ul>
+                <li><a onclick="showSection('home')" id="btn-home" class="active">HOME</a></li>
+                <li><a onclick="showSection('biodata')" id="btn-biodata">BIODATA</a></li>
+                <li><a onclick="showSection('makanan')" id="btn-makanan">MAKANAN & MINUMAN</a></li>
+                <li><a onclick="showSection('galeri')" id="btn-galeri">FOTO-FOTO KU</a></li>
+                <li><a onclick="showSection('playlist')" id="btn-playlist">PLAYLIST 🎵</a></li>
+            </ul>
+        </aside>
+
+        <!-- Area Konten Utama -->
+        <main class="content">
+            <div class="content-header">
+                <h1>Dashboard Web Frame</h1>
+                <p>Ini adalah struktur dasar kerangka website milik Hanifah Nurjanah</p>
+            </div>
+
+            <!-- 1. HOME (TENTANG AKU) -->
+            <div id="home" class="page-section active">
+                <div class="card">
+                    <h2>🌸 Tentang Aku</h2>
+                    <div class="about-wrapper">
+                        <img src="ft7.jpeg" alt="Foto Hanifah" class="about-img">
+                        <div>
+                            <p>
+                                Halo! Namaku <strong>Hanifah Nurjanah</strong>. Jujur aja, dulu aku sama sekali nggak pernah kepikiran atau pengen sekolah di SMK. Tapi ternyata takdir membawaku masuk SMK dan ambil jurusan TJKT.
+                            </p>
+                            <br>
+                            <p>
+                                Dari sini aku dapet banyak banget hal dan pandangan baru. Aku belajar kalau hidup itu nggak selalu harus sesuai sama kemauan sendiri. Kadang, hal yang nggak kita rencanakan dari awal justru buka pengalaman baru yang nggak kalah seru! ✨
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. BIODATA -->
+            <div id="biodata" class="page-section">
+                <div class="card">
+                    <h2>📌 Biodata Ku</h2>
+                    <div class="biodata-wrapper">
+                        <img src="ft8.jpeg" alt="Foto Biodata Hanifah" class="biodata-img">
+                        <div class="biodata-info">
+                            <ul>
+                                <li><strong>Nama:</strong> Hanifah Nurjanah</li>
+                                <li><strong>Sekolah:</strong> SMKN 9 Surakarta</li>
+                                <li><strong>Kelas:</strong> XII TJKT 1</li>
+                                <li><strong>Alamat:</strong> Ngaglik Rt03 Rw08, Selokaton, Gondangrejo, Karanganyar</li>
+                                <li><strong>Hobi:</strong> Bermain Game 🎮</li>
+                                <li><strong>Warna Favorit:</strong> Pink 🩷, Merah ❤️</li>
+                                <li><strong>Instagram:</strong> <a href="https://www.instagram.com/nipahhn?igsh=MW91YnE5cnM3eG1qdQ==" target="_blank" style="color: #be185d;">@nipahhn ↗</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="action-container">
+                        <button class="btn-flower" onclick="showSection('home')">
+                            Tekan untuk Kembali <span class="icon">🌸</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. MAKANAN & MINUMAN FAVORIT -->
+            <div id="makanan" class="page-section">
+                <div class="card">
+                    <h2>🍕 Makanan & Minuman Favorit</h2>
+                    
+                    <h3 class="food-section-title">🍛 Makanan Favorit</h3>
+                    <div class="menu-grid">
+                        <div class="menu-card">
+                            <img src="nasgor.jpg" alt="Nasi Goreng">
+                            <h4>Nasi Goreng</h4>
+                        </div>
+                        <div class="menu-card">
+                            <img src="ayam.jpg" alt="Ayam Goreng">
+                            <h4>Ayam Goreng</h4>
+                        </div>
+                        <div class="menu-card">
+                            <img src="kebab.jpg" alt="Kebab">
+                            <h4>Kebab</h4>
+                        </div>
+                        <div class="menu-card">
+                            <img src="dimsum.jpg" alt="Dimsum">
+                            <h4>Dimsum</h4>
+                        </div>
+                    </div>
+
+                    <h3 class="food-section-title">🥤 Minuman Favorit</h3>
+                    <div class="menu-grid">
+                        <div class="menu-card">
+                            <img src="cappucino.jpg" alt="Cappucino">
+                            <h4>Cappucino</h4>
+                        </div>
+                        <div class="menu-card">
+                            <img src="vanilla.jpg" alt="Vanilla">
+                            <h4>Vanilla</h4>
+                        </div>
+                        <div class="menu-card">
+                            <img src="susu.jpg" alt="Susu">
+                            <h4>Susu</h4>
+                        </div>
+                        <div class="menu-card">
+                            <img src="es teh.jpg" alt="Es Teh">
+                            <h4>Es Teh</h4>
+                        </div>
+                    </div>
+
+                    <div class="action-container">
+                        <button class="btn-flower" onclick="showSection('home')">
+                            Tekan untuk Kembali <span class="icon">🌸</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. FOTO-FOTO KU (6 KOTAK FOTO) -->
+            <div id="galeri" class="page-section">
+                <div class="card">
+                    <h2>📸 Foto-Foto Ku</h2>
+                    <p>Koleksi 6 foto favoritku:</p>
+                    <br>
+                    <div class="photo-grid-6">
+                        <div class="photo-box"><img src="ft1.jpeg" alt="ft1"></div>
+                        <div class="photo-box"><img src="ft2.jpeg" alt="ft2"></div>
+                        <div class="photo-box"><img src="ft3.jpeg" alt="ft3"></div>
+                        <div class="photo-box"><img src="ft4.jpeg" alt="ft4"></div>
+                        <div class="photo-box"><img src="ft5.jpeg" alt="ft5"></div>
+                        <div class="photo-box"><img src="ft6.jpeg" alt="ft6"></div>
+                    </div>
+
+                    <div class="action-container">
+                        <button class="btn-flower" onclick="showSection('home')">
+                            Tekan untuk Kembali <span class="icon">🌸</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. PLAYLIST LAGU -->
+            <div id="playlist" class="page-section">
+                <div class="card">
+                    <h2>🎧 Playlist Favorit Ku</h2>
+                    <p>Daftar lagu favorit yang sering aku dengerin:</p>
+                    <br>
+                    <div class="playlist-list">
+                        <div class="track-item">
+                            <img src="virgoun.jpg" alt="Selamat" class="track-cover">
+                            <div class="track-info">
+                                <h4>Selamat (Selamat Tinggal)</h4>
+                                <p>virgoun ft. Audy</p>
+                            </div>
+                            <audio controls style="height: 35px; width: 200px;">
+                                <source src="lagu_selamat.mp3" type="audio/mpeg">
+                            </audio>
+                        </div>
+
+                        <div class="track-item">
+                            <img src="fix you.jpg" alt="Fix You" class="track-cover">
+                            <div class="track-info">
+                                <h4>Fix You</h4>
+                                <p>Coldplay</p>
+                            </div>
+                            <audio controls style="height: 35px; width: 200px;">
+                                <source src="lagu_fixyou.mp3" type="audio/mpeg">
+                            </audio>
+                        </div>
+
+                        <div class="track-item">
+                            <img src="about you.jpg" alt="About You" class="track-cover">
+                            <div class="track-info">
+                                <h4>About You</h4>
+                                <p>The 1975</p>
+                            </div>
+                            <audio controls style="height: 35px; width: 200px;">
+                                <source src="lagu_aboutyou.mp3" type="audio/mpeg">
+                            </audio>
+                        </div>
+
+                        <div class="track-item">
+                            <img src="perfect.jpg" alt="Perfect" class="track-cover">
+                            <div class="track-info">
+                                <h4>Perfect</h4>
+                                <p>Ed Sheeran</p>
+                            </div>
+                            <audio controls style="height: 35px; width: 200px;">
+                                <source src="lagu_perfect.mp3" type="audio/mpeg">
+                            </audio>
+                        </div>
+                    </div>
+
+                    <div class="action-container">
+                        <button class="btn-flower" onclick="showSection('home')">
+                            Tekan untuk Kembali <span class="icon">🌸</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. MENU FITUR (FACTS & SISI LAIN NIPAH) -->
+            <div id="fitur" class="page-section">
+                <div class="card">
+                    <h2>✨ Fitur Unik: Facts & Sisi Lain Nipah 😜</h2>
+                    <p>Selamat datang di area random! Ini beberapa fakta sejujurnya tentang aku:</p>
+                    
+                    <div class="feature-grid">
+                        <div class="feature-box">
+                            <h3>📱 Hobi Scroll TikTok</h3>
+                            <p>Niatnya scroll 5 menit, tau-tau udah berlalu 2 jam. FYP TikTok tuh candu banget! 😭</p>
+                        </div>
+
+                        <div class="feature-box">
+                            <h3>🥤 Mood Booster</h3>
+                            <p>Tinggal kasih es teh / minuman manis favorit, mood jelek langsung auto terbantai!</p>
+                        </div>
+
+                        <div class="feature-box">
+                            <h3>🔋 Gampang Capek</h3>
+                            <p>Aktivitas dikit rasanya stamina langsung berkurang 80%. Butuh kasur secepatnya! 🛌</p>
+                        </div>
+
+                        <div class="feature-box">
+                            <h3>💬 Suka Ngeluh ke Bestie</h3>
+                            <p>Tiada hari tanpa curhat/ngeluh hal-hal random ke BB (Bestie) tercinta wkwk 🤣</p>
+                        </div>
+
+                        <div class="feature-box">
+                            <h3>🍿 Suka Nyemil</h3>
+                            <p>Mulut tuh rasanya gak bisa diem, harus selalu ada camilan pas lagi santai atau tugas.</p>
+                        </div>
+
+                        <div class="feature-box">
+                            <h3>🎶 SUKA DENGERIN MUSIK</h3>
+                            <p>Musik itu wajib! Lagi mandi, ngerjain tugas, atau gabut pasti selalu ada lagu yang muter.</p>
+                        </div>
+
+                        <div class="feature-box">
+                            <h3>🎮 Ngegame (Kalo Gabut)</h3>
+                            <p>Bukan gamer pro sih, tapi kalau lagi gabut banget ngegame jadi pelarian paling pas! 👾</p>
+                        </div>
+
+                        <!-- KARTU PENCINTA LANGIT TAMBAHAN -->
+                        <div class="feature-box">
+                            <h3>☁️ Pencinta Langit</h3>
+                            <p>Oh yaa aku tuh suka banget sama langit wkwkwk mau gimana pun bentuknya! Paling suka mah pas senja yaaa 🌅 atau <i>Milky Way</i> 🌌 (walau di sini nggak kelihatan sih) wkwk 😜</p>
+                        </div>
+                    </div>
+
+                    <div class="action-container">
+                        <button class="btn-flower" onclick="showSection('home')">
+                            Tekan untuk Kembali <span class="icon">🌸</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2026 Hanifah Nurjanah.
+    </footer>
+
+    <!-- Script JavaScript untuk Pindah Halaman -->
+    <script>
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            document.getElementById(sectionId).classList.add('active');
+
+            const navLinks = document.querySelectorAll('aside.sidebar ul li a');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+
+            const activeBtn = document.getElementById('btn-' + sectionId);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+            }
+        }
+    </script>
+
+</body>
+</html>
